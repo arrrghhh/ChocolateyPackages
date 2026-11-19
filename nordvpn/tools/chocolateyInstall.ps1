@@ -7,8 +7,8 @@ $packageArgs = @{
     packageName    = $packageName
     fileType       = 'exe'
     # AU will keep this URL and checksum current on every update
-    url            = 'https://downloads.nordcdn.com/apps/windows/NordVPN/8.15.2.0/NordVPNInstall.exe'
-    checksum       = 'db8286f09d749b285234cfe4bc487557d4c4a878d55fe9c56c1b5934f76a2e2f'
+    url            = 'https://downloads.nordcdn.com/apps/windows/NordVPN/8.16.1.0/NordVPNInstall.exe'
+    checksum       = '4efd0a60af586014762b0caa2e13f6ca5f5128cd6c0165b3621648bae3201d00'
     checksumType   = 'sha256'
     # NordVPN uses InnoSetup -- /VERYSILENT fully suppresses UI
     silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /ALLUSERS'
