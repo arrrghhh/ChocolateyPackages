@@ -3,8 +3,8 @@ $ErrorActionPreference = 'Stop'
 $packageName    = 'vnc-viewer'
 $toolsDir       = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $extractDir     = "$toolsDir\extracted"
-$url            = 'https://downloads.realvnc.com/download/file/realvnc-connect-viewer/RealVNC-Connect-Viewer-8.6.1-Windows.msi.zip'
-$checksum       = '1340493E4BC58C78A7D132516CBB2B08FCF56D4F06347B2230FC7963975376AC'
+$url            = 'https://downloads.realvnc.com/download/file/realvnc-connect-viewer/RealVNC-Connect-Viewer-8.6.2-Windows.msi.zip'
+$checksum       = '82214243F0635AF4F0C17705D4E952CC624DDE31878F98D98ACC722668DF6DE7'
 $checksumType   = 'sha256'
 
 $packageArgs = @{
