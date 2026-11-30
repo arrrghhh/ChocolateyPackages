@@ -175,8 +175,24 @@ $FirefoxOptions.SetPreference("browser.helperApps.neverAsk.saveToDisk",        "
 $FirefoxOptions.SetPreference("browser.download.manager.showWhenStarting",     $false)
 $FirefoxOptions.SetPreference("browser.download.improvements_to_download_panel", $false)
 
-$global:Driver = New-Object OpenQA.Selenium.Firefox.FirefoxDriver($GeckoDriverDirectory, $FirefoxOptions)
-$global:Driver.Manage().Timeouts().ImplicitWait = [TimeSpan]::FromSeconds(10)
+# Selenium launches geckodriver as a child process and connects to its port
+# immediately. On a busy runner it can lose that race and the constructor
+# throws "Cannot start the driver service on http://localhost:<port>/" even
+# though geckodriver starts listening moments later. Retry with backoff.
+$MaxDriverAttempts = 3
+for ($Attempt = 1; $Attempt -le $MaxDriverAttempts; $Attempt++) {
+    try {
+        $global:Driver = New-Object OpenQA.Selenium.Firefox.FirefoxDriver($GeckoDriverDirectory, $FirefoxOptions)
+        $global:Driver.Manage().Timeouts().ImplicitWait = [TimeSpan]::FromSeconds(10)
+        break
+    } catch {
+        Write-Log "FirefoxDriver startup attempt ${Attempt}/${MaxDriverAttempts} failed: $($_.Exception.Message)" -Color Red
+        if ($Attempt -eq $MaxDriverAttempts) { throw }
+        $WaitSec = [int](5 * [Math]::Pow(2, $Attempt - 1))   # 5s, 10s
+        Write-Log "Backing off for ${WaitSec}s before retry..." -Color Yellow
+        Start-Sleep -Seconds $WaitSec
+    }
+}
 
 try {
     $result = update -ChecksumFor none -NoCheckUrl -NoCheckChocoVersion
